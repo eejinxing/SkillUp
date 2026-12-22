@@ -59,14 +59,29 @@ public sealed class PublicController : SkillController
     public sealed class CatalogModel
     {
         public int Published, EnrolledCount, ActivityCount;
-        public string Term;
+        public string Term, ActiveLevel;
+        public int SelectedId, EnrolledActivities, CompletedActivities;
         public List<CourseRow> Shown;
         public List<LevelChip> Levels;
+
+        // The catalog's decorative course badges are separate from the instructor's course thumbnail.
+        public string BadgeFor(string title) => (title ?? "").Trim().ToLowerInvariant() switch
+        {
+            "mongodb management" => "database",
+            "c# foundations" => "code",
+            "data science essentials" => "science",
+            "inside a computer" => "hardware",
+            "networks & the web" => "network",
+            "working with data" => "data",
+            "ai fundamentals" => "ai",
+            "api design with asp.net" => "api",
+            _ => "general"
+        };
     }
 
     /// <summary>Published courses, filtered by level and a search over title, description and instructor (?level=&amp;q=).</summary>
     [HttpGet("Catalog"), Page("catalog", Secondary = true)]
-    public IActionResult Catalog(string level, string q)
+    public IActionResult Catalog(string level, string q, int? selected)
     {
         level = LevelNames.Contains(level) ? level : "All levels";
         var term = (q ?? "").Trim();
@@ -76,12 +91,17 @@ public sealed class PublicController : SkillController
             .Where(c => (level == "All levels" || c.Difficulty == level)
                 && SearchMatch.Matches(term, c.Title + " " + Data.User(c.InstructorId)?.Name, c.Description, true))
             .OrderBy(c => SearchMatch.Rank(term, c.Title)).ToList();
+        var enrolled = published.Where(c => Ctx.MyEnrollments.Any(x => x.CourseId == c.Id)).ToList();
         return View(new CatalogModel
         {
             Published = published.Count,
             ActivityCount = published.Sum(c => Data.LessonsOf(c.Id).Count),
             EnrolledCount = published.Count(c => Ctx.MyEnrollments.Any(x => x.CourseId == c.Id)),
             Term = term,
+            ActiveLevel = level,
+            SelectedId = shown.FirstOrDefault(c => c.Id == selected)?.Id ?? shown.FirstOrDefault()?.Id ?? 0,
+            EnrolledActivities = enrolled.Sum(c => Data.LessonsOf(c.Id).Count),
+            CompletedActivities = Me == null ? 0 : enrolled.Sum(c => Data.CompletedLessons(Me.Id, c.Id).Count),
             Shown = shown,
             Levels = LevelNames.Select(l => new LevelChip(l, l == "All levels" ? "All" : l,
                 l == "All levels" ? published.Count : published.Count(c => c.Difficulty == l), l == level)).ToList()

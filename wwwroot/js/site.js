@@ -49,6 +49,47 @@
     });
 
     // Password rules and strength (Sign up and Reset password). The rules match Backend Passwords.Problem.
+    // The image-side account pagination also accepts deliberate wheel or trackpad gestures.
+    // Left-column forms keep their own scrolling and retain inputs when switching views.
+    document.querySelectorAll('[data-portal-visual]').forEach(panel => {
+        let accumulated = 0;
+        let lastWheel = 0;
+        panel.addEventListener('wheel', e => {
+            if (e.ctrlKey || e.metaKey) return;
+            const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+            const now = Date.now();
+            if (now - lastWheel > 280) accumulated = 0;
+            lastWheel = now;
+            accumulated += delta * (e.deltaMode === 1 ? 16 : 1);
+            e.preventDefault();
+            if (Math.abs(accumulated) < 75) return;
+            const next = accumulated > 0 ? 'register' : 'login';
+            accumulated = 0;
+            if (panel.dataset.portalVisual !== next) panel.querySelector(`[data-portal-step="${next}"]`)?.click();
+        }, { passive: false });
+    });
+
+    // During an in-place authentication change, keep the photograph and backdrop
+    // steady and fade the newly selected form. Ordinary links still work without JS.
+    const authHashes = new Set(['#login', '#register']);
+    const currentAuthHash = () => authHashes.has(location.hash)
+        ? location.hash
+        : (document.querySelector('.auth-popup.is-open') ? '#' + document.querySelector('.auth-popup.is-open').id : '');
+    const beginPortalSwap = () => {
+        document.documentElement.classList.add('portal-swapping');
+    };
+    document.addEventListener('click', e => {
+        const link = e.target.closest('a[href]');
+        if (!link || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        const href = link.getAttribute('href');
+        if (authHashes.has(href) && authHashes.has(currentAuthHash()) && href !== currentAuthHash()) beginPortalSwap();
+    });
+    addEventListener('hashchange', e => {
+        const before = new URL(e.oldURL).hash, after = new URL(e.newURL).hash;
+        if (authHashes.has(before) && authHashes.has(after) && before !== after) beginPortalSwap();
+        else if (!authHashes.has(after)) document.documentElement.classList.remove('portal-swapping');
+    });
+
     const passwordRules = v => ({ length: v.length >= 8 && v.length <= 128, capital: /[A-Z]/.test(v), number: /[0-9]/.test(v), special: /[^A-Za-z0-9\s]/.test(v) });
     const passwordMet = ok => ok.length && ok.capital && ok.number && ok.special;
     const passwordStrength = v => {
@@ -79,6 +120,20 @@
             meter.dataset.level = level;
             meter.setAttribute('aria-valuenow', level);
             label.textContent = strengthNames[level];
+            const hint = help.querySelector('.pw-hint');
+            if (hint) {
+                const missing = [
+                    !ok.length && '8-128 characters',
+                    !ok.capital && 'uppercase',
+                    !ok.number && 'number',
+                    !ok.special && 'symbol'
+                ].filter(Boolean);
+                help.dataset.active = String(input.value.length > 0);
+                help.dataset.complete = String(passwordMet(ok));
+                hint.textContent = missing.length
+                    ? (input.value ? 'Add: ' : 'Use: ') + missing.join(', ') + '.'
+                    : 'All password requirements met.';
+            }
             help.querySelectorAll('[data-rule]').forEach(item => {
                 if (ok[item.dataset.rule] !== undefined) item.classList.toggle('is-met', ok[item.dataset.rule]);
             });

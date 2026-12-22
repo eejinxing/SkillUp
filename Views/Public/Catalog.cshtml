@@ -1,12 +1,13 @@
 @model PublicController.CatalogModel
-@{ ViewData["Title"] = "Explore courses"; }
-<section class="catalog-page">
-  @* Picks the compact layout (see js/site.js, which keeps it right on resize) before the page is first drawn, so the cards do not visibly change size once the scripts load. *@
-  <script>(function (page) { var zoom = parseFloat(getComputedStyle(document.documentElement).zoom) || 1; page.classList.toggle('is-compact', innerHeight / zoom < 800); })(document.currentScript.parentElement);</script>
+@{
+    ViewData["Title"] = "Explore courses";
+    var overall = Model.EnrolledActivities == 0 ? 0 : Math.Clamp(Ui.Percent(Model.CompletedActivities, Model.EnrolledActivities), 0, 100);
+}
+<section class="catalog-page catalog-workspace">
   <header class="cat-head">
     <div>
       <h1 id="page-title" tabindex="-1">Find your next skill</h1>
-      <p>Practical courses. Clear milestones. Learn at your own pace.</p>
+      <p>Explore practical courses and build your skills at your own pace.</p>
     </div>
     <dl class="cat-stats">
       <div><dt>Courses</dt><dd>@Model.Published</dd></div>
@@ -14,28 +15,124 @@
       <div><dt>Activities</dt><dd>@Model.ActivityCount</dd></div>
     </dl>
   </header>
-  <form class="toolbar cat-toolbar" method="get" action="/Catalog">
-    <label class="cat-search">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input type="search" name="q" value="@Model.Term" aria-label="Search courses" placeholder="Search courses, topics or instructors…" />
-      <button type="submit" class="sr-only">Search</button>
-    </label>
-    <div class="cat-chips" role="group" aria-label="Filter by level">
-      @foreach (var level in Model.Levels)
+  <div class="cx-workspace">
+    <section class="cx-detail" aria-label="Selected course" id="course-preview">
+      @if (Model.Shown.Count == 0)
       {
-        <button type="submit" name="level" value="@level.Level" aria-pressed="@(level.Pressed ? "true" : "false")">@level.Label<em>@level.Count</em></button>
+          <div class="cx-empty"><h2>No courses match</h2><p>Try a different search or level.</p><a href="/Catalog">Clear filters &rarr;</a></div>
       }
-    </div>
-  </form>
-  <p class="cat-count" id="cat-count" role="status">@Ui.Plural(Model.Shown.Count, "course")</p>
-  <div id="results" class="grid cat-grid">
-    @foreach (var course in Model.Shown)
-    {
-      <partial name="_CourseCard" model="@(new CourseCardModel(course))" />
-    }
-    @if (Model.Shown.Count == 0)
-    {
-      <div class="empty"><h3>No courses match</h3><p>Try another search or level.</p></div>
-    }
+      @foreach (var c in Model.Shown)
+      {
+          var activities = Data.LessonsOf(c.Id).Count;
+          var instructor = Data.User(c.InstructorId)?.Name ?? "Former user";
+          var enrolled = Me != null && Ctx.MyEnrollments.Any(e => e.CourseId == c.Id);
+          var done = enrolled ? Data.CompletedLessons(Me.Id, c.Id).Count : 0;
+          var percent = enrolled ? Math.Clamp(Ctx.Progress(Me.Id, c.Id), 0, 100) : 0;
+          <article class="cx-preview" data-cx-detail="@c.Id" hidden="@(c.Id != Model.SelectedId)">
+            <div class="cx-preview-top">
+              <span class="cx-preview-label"><span class="cx-dot"></span> Course overview</span>
+              <span class="cx-status">@(enrolled ? "Enrolled" : "Open")</span>
+            </div>
+            <div class="cx-hero-art"><span class="cx-badge cx-badge-@(Model.BadgeFor(c.Title))" aria-hidden="true"></span></div>
+            <div class="cx-title-block">
+              <span class="cx-meta">@c.Difficulty &middot; @Ui.Plural(c.Duration, "week")</span>
+              <h2>@c.Title</h2>
+              <p>@c.Description</p>
+            </div>
+            <div class="cx-instructor"><span class="cx-face">@Ui.Initials(instructor)</span><span><small>Instructor</small><strong>@instructor</strong></span></div>
+            <dl class="cx-numbers">
+              <div><dt>Activities</dt><dd>@activities</dd></div>
+              @if (enrolled) { <div><dt>Completed</dt><dd>@done <small>/ @activities</small></dd></div> }
+              else { <div><dt>Duration</dt><dd>@c.Duration <small>weeks</small></dd></div> }
+            </dl>
+            @if (enrolled)
+            {
+                <div class="cx-course-progress">
+                  <div><span>Course completion</span><strong>@percent%</strong></div>
+                  <progress max="100" value="@percent" aria-label="Course completion">@percent%</progress>
+                </div>
+            }
+            <a class="cx-cta" href="/Course?id=@c.Id">@(enrolled ? "Continue learning" : "View course") <span aria-hidden="true">&nearr;</span></a>
+          </article>
+      }
+    </section>
+    <section class="cx-browser" aria-label="Browse courses">
+      <div class="cx-browser-head">
+        <div><h2>Explore courses</h2><p id="cat-count" role="status">@Ui.Plural(Model.Shown.Count, "course") available</p></div>
+        <form class="cx-search" method="get" action="/Catalog" role="search">
+          <input type="hidden" name="level" value="@Model.ActiveLevel" />
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" name="q" value="@Model.Term" placeholder="Search courses..." aria-label="Search courses" />
+          <button type="submit" class="sr-only">Search</button>
+        </form>
+      </div>
+      <nav class="cx-filters" aria-label="Filter by level">
+        @foreach (var level in Model.Levels)
+        {
+            <a href="@Url.Action("Catalog", "Public", new { level = level.Level, q = Model.Term, selected = Model.SelectedId })" aria-current="@(level.Pressed ? "true" : null)">@level.Label <span>@level.Count</span></a>
+        }
+      </nav>
+      <div class="cx-grid" id="results">
+        @foreach (var c in Model.Shown)
+        {
+            var enrolled = Me != null && Ctx.MyEnrollments.Any(e => e.CourseId == c.Id);
+            var percent = enrolled ? Math.Clamp(Ctx.Progress(Me.Id, c.Id), 0, 100) : 0;
+            <a class="cx-tile" data-cx-select="@c.Id" aria-current="@(c.Id == Model.SelectedId ? "true" : null)" href="@Url.Action("Catalog", "Public", new { level = Model.ActiveLevel, q = Model.Term, selected = c.Id })">
+              <div class="cx-tile-art"><span class="cx-badge cx-badge-@(Model.BadgeFor(c.Title))" aria-hidden="true"></span><span class="cx-check" aria-hidden="true">&#10003;</span></div>
+              <div class="cx-tile-copy">
+                <span class="cx-meta">@c.Difficulty</span>
+                <h3>@c.Title</h3>
+                <div class="cx-tile-status"><span>@(enrolled ? "Enrolled" : Ui.Plural(Data.LessonsOf(c.Id).Count, "activity", "activities"))</span>@if (enrolled) { <strong>@percent%</strong> }</div>
+                @if (enrolled) { <progress max="100" value="@percent" aria-label="Completion of @c.Title">@percent%</progress> }
+              </div>
+            </a>
+        }
+        @if (Model.Shown.Count == 0) { <div class="cx-grid-empty">No courses found.</div> }
+      </div>
+      <footer class="cx-overall">
+        @if (Me != null && Model.EnrolledActivities > 0)
+        {
+            <div class="cx-overall-copy"><h3>Your learning progress</h3><p>@Model.CompletedActivities of @Model.EnrolledActivities activities completed in enrolled courses</p></div>
+            <div class="cx-overall-track"><strong>@overall%</strong><div class="cx-segments" role="progressbar" aria-label="Overall learning progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="@overall">
+              @for (int i = 0; i < 20; i++)
+              {
+                  var fill = Math.Clamp(overall * 20 - i * 100, 0, 100);
+                  <span style="--fill:@(fill)%"></span>
+              }
+            </div></div>
+        }
+        else if (Me != null)
+        {
+            <div class="cx-overall-copy"><h3>Your learning progress</h3><p>Enroll in a course to start tracking your completed activities.</p></div>
+        }
+        else
+        {
+            <div class="cx-overall-copy"><h3>Learn at your own pace</h3><p>Sign in to track your activity and course progress.</p></div>
+            <a href="#login" class="cx-signin">Sign in &rarr;</a>
+        }
+      </footer>
+    </section>
   </div>
 </section>
+@section Scripts {
+<script>
+(() => {
+  const root = document.querySelector('.catalog-workspace');
+  if (!root) return;
+  const links = [...root.querySelectorAll('[data-cx-select]')];
+  const details = [...root.querySelectorAll('[data-cx-detail]')];
+  links.forEach(link => link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    const id = link.dataset.cxSelect;
+    if (!details.some(detail => detail.dataset.cxDetail === id)) return;
+    event.preventDefault();
+    links.forEach(item => item === link ? item.setAttribute('aria-current', 'true') : item.removeAttribute('aria-current'));
+    details.forEach(detail => detail.hidden = detail.dataset.cxDetail !== id);
+    history.replaceState(history.state, '', link.href);
+    if (matchMedia('(max-width: 850px)').matches) {
+      root.querySelector('#course-preview').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
+    }
+  }));
+})();
+</script>
+}

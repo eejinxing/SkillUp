@@ -1,0 +1,609 @@
+/* Shared SkillUp identity and authentication portal. Loaded after all other styles. */
+#app .skill-global-header .gn-brand { width: clamp(88px, 8vw, 124px); }
+#app .skill-global-header .gn-brand img {
+    width: clamp(86px, 7.8vw, 120px);
+    height: auto;
+    max-height: 36px;
+    object-fit: contain;
+}
+#app .skill-logo,
+#app .certificate-logo img,
+#app .has-skill-logo:hover .skill-logo,
+#app .has-skill-logo:focus-visible .skill-logo { filter: brightness(0) invert(1); }
+body.light #app .skill-logo { filter: brightness(0); }
+body.light #app .auth-portal .skill-logo { filter: brightness(0) invert(1); }
+
+/* Compact, sharp-edged account window, shared by every authentication route. */
+#app :is(#login-dialog,#register-dialog,#dialog).auth-portal {
+    position: relative;
+    width: min(975px, calc(92vw / var(--page-zoom, 1)));
+    height: min(625px, calc(100dvh / var(--page-zoom, 1) - 36px));
+    max-height: calc(100dvh / var(--page-zoom, 1) - 36px);
+    max-width: calc(100vw / var(--page-zoom, 1) - 36px);
+    padding: 0;
+    margin: auto;
+    border: 0;
+    border-radius: 0;
+    outline: 0;
+    background: #09090b;
+    box-shadow: 0 20px 70px #000b;
+    font: 13px/1.5 'DM Sans', sans-serif;
+    overflow: hidden;
+}
+#app :is(#login-dialog,#register-dialog,#dialog).auth-portal .auth-modal {
+    --au-bg: #09090b;
+    --au-field: #0e0d11;
+    --au-field-line: #48454e;
+    --au-line: #35313d;
+    --au-text: #f5f4f6;
+    --au-label: #dfdde4;
+    --au-dim: #9e99a7;
+    --au-faint: #8e8996;
+    --au-accent: #b69cff;
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+    grid-template-rows: minmax(0, 1fr);
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    max-height: none;
+    max-width: none;
+    align-content: stretch;
+    justify-content: stretch;
+    align-items: stretch;
+    justify-items: stretch;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    overflow: hidden;
+    color: var(--au-text);
+    color-scheme: dark;
+}
+#app :is(#login-dialog,#register-dialog,#dialog).auth-portal .auth-form {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    min-width: 0;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    align-content: stretch;
+    justify-content: stretch;
+    align-items: stretch;
+    justify-items: stretch;
+    align-self: stretch;
+    justify-self: stretch;
+    gap: 17px;
+    padding: 28px clamp(26px, 3.1vw, 40px) 26px;
+    margin: 0;
+    background: #09090b;
+    text-align: left;
+    overflow: hidden;
+}
+#app .auth-portal .portal-header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+    min-height: 28px;
+    margin: 0;
+    padding: 0;
+    text-align: left;
+}
+#app .auth-portal .portal-brand { display: block; flex: none; line-height: 0; }
+#app .auth-portal .portal-brand .skill-logo { display: block; width: 92px; height: auto; max-height: 31px; filter: brightness(0) invert(1); }
+#app .auth-portal .portal-form-scroll {
+    min-height: 0;
+    min-width: 0;
+    width: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: #888888 transparent;
+    overscroll-behavior: contain;
+    padding: 4px 3px;
+    margin: -4px -3px;
+}
+#app :is(#login-dialog,#register-dialog,#dialog).auth-portal .auth-card {
+    width: 100%;
+    max-width: none;
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    text-align: left;
+}
+#app :is(#login-dialog,#register-dialog,#dialog).auth-portal .auth-card h2 {
+    margin: 0 0 25px;
+    padding: 0;
+    color: #f5f4f6;
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -.035em;
+    text-align: left;
+}
+#app :is(#login-dialog,#register-dialog,#dialog).auth-portal .auth-modal-sub {
+    margin: -14px 0 18px;
+    color: var(--au-dim);
+    font-size: 12px;
+    line-height: 1.45;
+    text-align: left;
+}
+#app :is(#login-dialog,#register-dialog,#dialog).auth-portal :is(form,.auth-fields) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    gap: 16px;
+    margin: 0;
+}
+#app .auth-portal .auth-control { width: 100%; min-width: 0; gap: 6px; text-align: left; }
+#app .auth-portal .auth-label-row { justify-content: space-between; gap: 6px; }
+#app .auth-portal .auth-label-row label,
+#app .auth-portal .auth-role legend { color: var(--au-label); font-size: 12px; }
+#app .auth-portal .auth-inline-link { color: #bdaaf1; font-size: 11px; }
+#app .auth-portal .req { color: #bdaaf1; }
+#app :is(#login-dialog,#register-dialog,#dialog).auth-portal input:not([type=radio]):not([type=checkbox]):not([type=hidden]) {
+    width: 100%;
+    height: 39px;
+    border: 1px solid var(--au-field-line);
+    border-radius: 2px;
+    background: var(--au-field);
+    color: var(--au-text);
+    font-size: 13px;
+}
+#app :is(#login-dialog,#register-dialog,#dialog).auth-portal input:not([type=radio]):not([type=checkbox]):not([type=hidden]):focus {
+    background: #14121a;
+    border-color: #a89acb;
+    box-shadow: 0 0 0 2px #a78bfa22;
+}
+#app :is(#login-dialog,#register-dialog,#dialog).auth-portal .primary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 39px;
+    height: 39px;
+    border: 0;
+    border-radius: 2px;
+    background: #f2f1f3;
+    color: #141216;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+#app :is(#login-dialog,#register-dialog,#dialog).auth-portal .primary:hover { background: #e2dce9; }
+#app :is(#login-dialog,#register-dialog,#dialog).auth-portal .auth-switch {
+    margin: 0;
+    padding: 0;
+    color: var(--au-dim);
+    text-align: left;
+    font-size: 11px;
+    line-height: 1.5;
+}
+#app .auth-portal .auth-switch a { color: #f2eef7; text-decoration: underline; text-underline-offset: 3px; }
+#app .auth-portal .auth-role span { border-radius: 2px; border-color: var(--au-field-line); background: var(--au-field); padding: 7px 9px; }
+#app .auth-portal .auth-role input:checked + span { background: #1a1524; border-color: #b69cff; box-shadow: inset 0 0 0 1px #b69cff; }
+#app .auth-portal .auth-role strong { font-size: 12px; }
+#app .auth-portal .auth-role small { font-size: 11px; color: var(--au-dim); }
+#app .auth-portal .auth-check input[type=checkbox] { accent-color: #9376e4; }
+#app .auth-portal .pw-rules { font-size: 11px; gap: 3px 10px; }
+#app .auth-portal .pw-meter[data-level] i { border-radius: 0; }
+#app .auth-portal .pw-meter[data-level="1"] i:nth-child(-n+1),
+#app .auth-portal .pw-meter[data-level="2"] i:nth-child(-n+2),
+#app .auth-portal .pw-meter[data-level="3"] i:nth-child(-n+3),
+#app .auth-portal .pw-meter[data-level="4"] i { background: #9c7bf3; }
+#app .auth-portal .pw-rules li.is-met { color: #c4b1ff; }
+#app .auth-portal .auth-terms label.auth-check { font-size: 11px; line-height: 1.4; }
+/* Registration fits on one screen; overflow remains accessible on very short screens. */
+#app #register-dialog.auth-portal .auth-card { justify-content: flex-start; }
+#app #register-dialog.auth-portal .auth-card h2 { margin-bottom: 12px; }
+#app #register-dialog.auth-portal .auth-modal-sub { margin: -9px 0 13px; }
+#app #register-dialog.auth-portal .auth-fields { gap: 8px; }
+#app #register-dialog.auth-portal input:not([type=radio]):not([type=checkbox]):not([type=hidden]) { height: 34px; }
+#app #register-dialog.auth-portal .form-grid { gap: 9px; }
+
+/* No divider or inset edges: this image occupies the full right-hand grid cell. */
+#app .auth-portal .portal-visual {
+    position: relative;
+    isolation: isolate;
+    align-self: stretch;
+    justify-self: stretch;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: #1a1720;
+}
+#app .auth-portal .portal-visual-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    display: block;
+    object-fit: cover;
+    object-position: 58% 52%;
+    border: 0;
+    border-radius: 0;
+    z-index: 0;
+}
+#app .auth-portal .portal-visual::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, #08060b08 60%, #08060b70 100%);
+    pointer-events: none;
+    z-index: 1;
+}
+/* Numbered controls are links, not decorative indicators. */
+#app .auth-portal .portal-pagination {
+    position: absolute;
+    right: 25px;
+    bottom: 24px;
+    display: flex !important; flex-flow: row nowrap !important; width: max-content;
+    align-items: center;
+    gap: 13px;
+    margin: 0;
+    padding: 0;
+    z-index: 2;
+}
+#app .auth-portal .portal-pagination a {
+    display: block;
+    flex: 0 0 64px; width: 64px; min-width: 64px;
+    padding: 7px 1px 5px;
+    border: 0;
+    border-bottom: 1px solid #ffffff50;
+    border-radius: 0;
+    background: transparent;
+    color: #ffffffac;
+    font-size: 12px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    text-decoration: none;
+    transition: color .18s ease, border-color .18s ease;
+}
+#app .auth-portal .portal-pagination a[aria-current="page"],
+#app .auth-portal .portal-pagination a:hover { color: #fff; border-bottom-color: #fff; }
+#app :is(#login-dialog,#register-dialog,#dialog).auth-portal .dialog-close {
+    top: 12px;
+    right: 14px;
+    width: 28px;
+    height: 28px;
+    min-height: 28px;
+    color: #fff;
+    background: #09090b58;
+    border: 0;
+    border-radius: 0;
+    font-size: 22px;
+    font-weight: 400;
+}
+#app :is(#login-dialog,#register-dialog,#dialog).auth-portal .dialog-close:hover { background: #09090baa; }
+/* Soft opacity transitions. Switching pages fades the form, not the shared photograph. */
+@media (prefers-reduced-motion: no-preference) {
+    #app .auth-popup:is(:target,.is-open) > .auth-screen { animation: portal-appear .34s cubic-bezier(.2,.65,.3,1) both; }
+    #app .auth-popup:is(:target,.is-open) > .auth-screen > .auth-portal { animation: none; }
+    html.portal-swapping #app .auth-popup:is(:target,.is-open) > .auth-screen { animation: none; }
+    html.portal-swapping #app .auth-popup:is(:target,.is-open) .auth-form { animation: portal-form-appear .42s cubic-bezier(.2,.65,.3,1) both; }
+}
+@keyframes portal-appear { from { opacity: 0; } to { opacity: 1; } }
+@keyframes portal-form-appear { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 760px) {
+    #app :is(#login-dialog,#register-dialog,#dialog).auth-portal { width: min(400px, calc(100vw - 28px)); height: min(530px, calc(100dvh - 28px)); max-height: calc(100dvh - 28px); max-width: calc(100vw - 28px); }
+    #app :is(#login-dialog,#register-dialog,#dialog).auth-portal .auth-modal { grid-template-columns: minmax(0, 1fr); }
+    #app :is(#login-dialog,#register-dialog,#dialog).auth-portal .auth-form { padding: 22px 24px 20px; gap: 14px; }
+    #app .auth-portal .portal-visual { display: none; }
+    #app .auth-portal .portal-header { padding-right: 26px; }
+    #app .auth-portal .portal-brand .skill-logo { width: 88px; }
+}
+@media (max-width: 360px) {
+    #app .auth-portal .portal-header { flex-wrap: wrap; }
+    #app #register-dialog.auth-portal .form-grid { grid-template-columns: 1fr; }
+}
+
+/* Hierarchy and spacing across sign in and sign up. The adaptive values protect short screens. */
+#app .auth-portal .portal-form-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+#app .auth-portal .portal-form-scroll::-webkit-scrollbar-thumb { background: #888; border-radius: 10px; }
+#app :is(#login-dialog,#register-dialog,#dialog).auth-portal .auth-card h2 {
+    font-size: clamp(27px, 3vw, 34px);
+    font-weight: 650;
+    letter-spacing: -.045em;
+    line-height: 1.1;
+}
+#app :is(#login-dialog,#register-dialog,#dialog).auth-portal .auth-label-row label,
+#app :is(#login-dialog,#register-dialog,#dialog).auth-portal .auth-role legend {
+    font-size: 12px;
+    font-weight: 550;
+}
+#app :is(#login-dialog,#register-dialog,#dialog).auth-portal .auth-switch {
+    font-size: 12px;
+    line-height: 1.5;
+}
+#app #login-dialog.auth-portal .auth-card { justify-content: safe center; }
+#app #login-dialog.auth-portal .auth-card h2 { margin-bottom: 29px; }
+#app #login-dialog.auth-portal .auth-fields { gap: 22px; }
+#app #login-dialog.auth-portal .auth-control { gap: 8px; }
+#app #login-dialog.auth-portal input:not([type=radio]):not([type=checkbox]):not([type=hidden]) {
+    height: 47px;
+    font-size: 14px;
+    border-color: #3d3944;
+    background: #101015;
+}
+#app #login-dialog.auth-portal .auth-field:has(.portal-field-icon) input { padding-left: 37px; }
+#app .auth-portal .portal-field-icon {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    color: #aaa6b1;
+    pointer-events: none;
+    z-index: 1;
+}
+#app #login-dialog.auth-portal .auth-inline-link { font-size: 12px; }
+#app #login-dialog.auth-portal .primary { height: 48px; min-height: 48px; font-size: 13px; font-weight: 650; }
+#app #login-dialog.auth-portal .auth-switch { margin-top: 24px; }
+#app #login-dialog.auth-portal .auth-form { grid-template-rows: auto minmax(0, 1fr); gap: 14px; }
+#app #login-dialog.auth-portal .auth-card { padding-block: 4px 12px; }
+#app #register-dialog.auth-portal .auth-form {
+    padding: clamp(15px, 3.1dvh, 22px) clamp(23px, 3.1vw, 37px) clamp(17px, 3.0dvh, 24px);
+    gap: clamp(10px, 1.9dvh, 14px);
+}
+#app #register-dialog.auth-portal .auth-card { justify-content: safe center; }
+#app #register-dialog.auth-portal .auth-card h2 { margin-bottom: clamp(13px, 2.3dvh, 18px); }
+#app #register-dialog.auth-portal .auth-fields { gap: clamp(10px, 1.8dvh, 13px); }
+#app #register-dialog.auth-portal .auth-control { gap: 5px; }
+#app #register-dialog.auth-portal .form-grid { gap: 13px; }
+#app #register-dialog.auth-portal input:not([type=radio]):not([type=checkbox]):not([type=hidden]) {
+    height: clamp(34px, 6.1dvh, 38px);
+    border-color: #393740;
+}
+#app #register-dialog.auth-portal .auth-role { margin-block: 2px; }
+#app #register-dialog.auth-portal .auth-role legend { margin-bottom: 6px; }
+#app #register-dialog.auth-portal .auth-role-options { gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#app #register-dialog.auth-portal .auth-role label { min-width: 0; }
+#app #register-dialog.auth-portal .auth-role label > span {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr);
+    align-items: center;
+    align-content: center;
+    column-gap: 9px;
+    row-gap: 3px;
+    min-height: clamp(39px, 7.2dvh, 46px);
+    padding: 6px 10px;
+    border: 1px solid #393740;
+    border-radius: 4px;
+    background: #101015;
+    box-shadow: none;
+    line-height: 1.3;
+    transition: background-color .18s, border-color .18s;
+}
+#app #register-dialog.auth-portal .auth-role label > span .portal-role-icon {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    justify-self: center;
+    width: 20px;
+    height: 20px;
+    color: #eceaf0;
+}
+#app #register-dialog.auth-portal .auth-role strong { grid-column: 2; font-size: 13px; font-weight: 650; }
+#app #register-dialog.auth-portal .auth-role small { grid-column: 2; font-size: 11px; color: #aca7b6; }
+#app #register-dialog.auth-portal .auth-role input:checked + span {
+    background: #1c1829;
+    border-color: #aa96e6;
+    box-shadow: none;
+}
+#app #register-dialog.auth-portal .auth-role label:hover > span { border-color: #9482c1; }
+/* One quiet row of four independent requirement indicators, with explanatory text
+   only when the password is being edited. Each completed rule lights up its own bar. */
+#app #register-dialog.auth-portal .pw-help {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
+    min-width: 0;
+    margin: -3px 0 0;
+}
+#app #register-dialog.auth-portal .pw-meter,
+#app #register-dialog.auth-portal .pw-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+#app #register-dialog.auth-portal .pw-rules {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0,1fr));
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+#app #register-dialog.auth-portal .pw-rules li {
+    position: relative;
+    display: block;
+    min-width: 0;
+    height: 3px;
+    border-radius: 3px;
+    background: #35323c;
+    transition: background-color .24s ease, box-shadow .24s ease;
+}
+#app #register-dialog.auth-portal .pw-rules li::before { display: none; content: none; }
+#app #register-dialog.auth-portal .pw-rules li.is-met {
+    background: #b29cf9;
+    box-shadow: 0 0 8px #ab8cf43d;
+}
+#app #register-dialog.auth-portal .pw-hint {
+    min-height: 13px;
+    margin: 0;
+    padding: 0;
+    color: #aaa6b2;
+    font-size: 10px;
+    line-height: 1.36;
+    visibility: hidden;
+}
+#app #register-dialog.auth-portal:has(#SignUpPassword:focus) .pw-hint,
+#app #register-dialog.auth-portal .pw-help[data-active="true"] .pw-hint { visibility: visible; }
+#app #register-dialog.auth-portal .pw-help[data-complete="true"] .pw-hint { color: #c2b2f7; }
+#app #register-dialog.auth-portal .auth-terms { margin: 0; }
+#app #register-dialog.auth-portal .auth-terms label.auth-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    color: #b9b5c1;
+    font-size: 11px;
+    line-height: 1.6;
+}
+#app #register-dialog.auth-portal .auth-terms label.auth-check input {
+    flex: 0 0 auto;
+    width: 13px;
+    height: 13px;
+    margin: 2px 0 0;
+    accent-color: #ac98ee;
+}
+#app #register-dialog.auth-portal .auth-terms label.auth-check a {
+    color: #cfbfff;
+    text-decoration: underline;
+    text-decoration-color: #b59aef55;
+    text-underline-offset: 3px;
+}
+#app #register-dialog.auth-portal .auth-terms label.auth-check a:hover { text-decoration-color: currentColor; }
+#app #register-dialog.auth-portal .primary { height: clamp(36px, 6.5dvh, 41px); min-height: 36px; font-size: 13px; font-weight: 650; }
+#app #register-dialog.auth-portal .actions { margin: 0; padding: 0; }
+#app .auth-portal .portal-pagination {
+    inset: auto 28px 26px auto;
+    flex-flow: row nowrap !important;
+    align-items: flex-end;
+    justify-content: flex-start;
+    width: max-content !important;
+    gap: 13px;
+}
+#app .auth-portal .portal-pagination a { flex: 0 0 64px; width: 64px; text-align: left; white-space: nowrap; }
+@media (max-height: 560px) and (min-width: 761px) {
+    #app #register-dialog.auth-portal .auth-form { padding-block: 12px; gap: 8px; }
+    #app #register-dialog.auth-portal .auth-card { justify-content: flex-start; }
+    #app #register-dialog.auth-portal .auth-card h2 { font-size: 26px; margin-bottom: 10px; }
+    #app #register-dialog.auth-portal .auth-fields { gap: 7px; }
+    #app #register-dialog.auth-portal .auth-control { gap: 4px; }
+    #app #register-dialog.auth-portal input:not([type=radio]):not([type=checkbox]):not([type=hidden]) { height: 33px; }
+    #app #register-dialog.auth-portal .auth-role label > span { min-height: 36px; padding-block: 4px; }
+    #app #register-dialog.auth-portal .auth-role legend { margin-bottom: 4px; }
+}
+@media (max-width: 760px) {
+    #app :is(#login-dialog,#register-dialog,#dialog).auth-portal { width: min(435px, calc(100vw - 28px)); height: min(625px, calc(100dvh - 28px)); }
+    #app #register-dialog.auth-portal .auth-card { justify-content: flex-start; }
+    #app #register-dialog.auth-portal .auth-form { padding: 16px 22px; gap: 10px; }
+    #app #login-dialog.auth-portal .auth-card h2 { margin-bottom: 24px; }
+    #app #login-dialog.auth-portal .auth-fields { gap: 18px; }
+    #app .auth-portal .portal-brand .skill-logo { width: 84px; }
+}
+@media (max-width: 360px) {
+    #app #register-dialog.auth-portal .auth-role label > span { grid-template-columns: 17px minmax(0, 1fr); column-gap: 6px; padding-inline: 7px; }
+    #app #register-dialog.auth-portal .auth-role label > span .portal-role-icon { width: 16px; height: 16px; }
+}
+/* Adapt to the actual dialog height as well as the browser viewport (the site scales with zoom). */
+#app #register-dialog.auth-portal .auth-form { container: portal-register / size; }
+@container portal-register (max-height: 530px) {
+    #app #register-dialog.auth-portal .auth-card { justify-content: flex-start; }
+    #app #register-dialog.auth-portal .auth-card h2 { font-size: 27px; margin-bottom: 10px; }
+    #app #register-dialog.auth-portal .auth-fields { gap: 8px; }
+    #app #register-dialog.auth-portal .auth-control { gap: 4px; }
+    #app #register-dialog.auth-portal input:not([type=radio]):not([type=checkbox]):not([type=hidden]) { height: 34px; }
+    #app #register-dialog.auth-portal .auth-role label > span { min-height: 37px; padding-block: 4px; }
+    #app #register-dialog.auth-portal .auth-role legend { margin-bottom: 4px; }
+    #app #register-dialog.auth-portal .primary { height: 38px; }
+}
+/* Smooth form surfaces without adding decorative labels or extra controls. */
+#app :is(#register-dialog,#login-dialog).auth-portal input:not([type=radio]):not([type=checkbox]):not([type=hidden]) {
+    border-radius: 4px;
+}
+#app :is(#register-dialog,#login-dialog).auth-portal .primary {
+    border-radius: 5px;
+    transition: background-color .2s ease, color .2s ease;
+}
+#app #register-dialog.auth-portal .auth-role label > span { border-radius: 5px; }
+#app #register-dialog.auth-portal .pw-help { margin-bottom: 0; }
+@container portal-register (max-height: 530px) {
+    #app #register-dialog.auth-portal .pw-help { gap: 3px; }
+    #app #register-dialog.auth-portal .pw-hint { font-size: 9.5px; min-height: 12px; }
+    #app #register-dialog.auth-portal .auth-terms label.auth-check { line-height: 1.45; }
+}
+/* Balanced registration: smaller controls create deliberate space for the consent
+   and account-switch controls. The scroll region is accessible on short screens. */
+#app #register-dialog.auth-portal .auth-card h2 { font-size: clamp(26px, 2.8vw, 31px); }
+#app #register-dialog.auth-portal .auth-card { padding-block: 0 4px; }
+#app #register-dialog.auth-portal .auth-form { grid-template-rows: auto minmax(0, 1fr) auto; }
+#app #register-dialog.auth-portal .auth-switch { padding-top: 5px; }
+#app #register-dialog.auth-portal .pw-rules li {
+    min-height: 3px;
+    max-height: 3px;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    font-size: 0 !important;
+    line-height: 0 !important;
+    color: transparent;
+}
+#app #register-dialog.auth-portal .pw-rules li > span {
+    position: absolute !important;
+    inset: auto !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    clip-path: inset(50%);
+}
+#app #register-dialog.auth-portal .pw-help {
+    grid-template-rows: 3px auto;
+    gap: 6px;
+    margin: -1px 0 2px;
+}
+#app #register-dialog.auth-portal .pw-hint {
+    min-height: 12px;
+    font-size: 10px;
+    line-height: 1.35;
+    overflow-wrap: normal;
+}
+#app #register-dialog.auth-portal .auth-terms { padding-top: 2px; margin-bottom: 3px; }
+#app #register-dialog.auth-portal .auth-terms label.auth-check { gap: 9px; }
+#app #register-dialog.auth-portal .actions { margin-top: 1px; }
+#app .auth-portal .portal-pagination { gap: 15px; }
+#app .auth-portal .portal-pagination a {
+    flex: 0 0 64px;
+    width: 64px;
+    min-width: 64px;
+    padding-bottom: 7px;
+}
+@container portal-register (max-height: 530px) {
+    #app #register-dialog.auth-portal .auth-card h2 { font-size: 26px; margin-bottom: 10px; }
+    #app #register-dialog.auth-portal .auth-fields { gap: 8px; }
+    #app #register-dialog.auth-portal .auth-card { padding-block: 0; }
+    #app #register-dialog.auth-portal .auth-switch { padding-top: 0; }
+    #app #register-dialog.auth-portal .pw-help { gap: 4px; margin-block: -2px 0; }
+    #app #register-dialog.auth-portal .auth-terms { padding-top: 0; margin-bottom: 0; }
+}

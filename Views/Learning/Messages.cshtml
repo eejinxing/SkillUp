@@ -6,7 +6,7 @@
   <aside class="sc-contacts chat-contacts" aria-label="Workspace and contacts">
     <nav class="sc-channels" aria-label="Course announcement channels">
       <span class="sc-sidebar-label">COURSES</span>
-      <a href="@(Model.Url(0, 0, Model.SelectedId))" class="sc-channel @(Model.Channel == 0 ? "active" : "")"@(Model.Channel == 0 ? " aria-current=\"true\"" : "")><span class="sc-channel-dot all"></span><span>All announcements</span>@(Model.AllAnnouncementUnread > 0 ? "<small>" + Model.AllAnnouncementUnread + "</small>" : "")</a>
+      <a href="@(Model.Url(0, 0, Model.SelectedId))" class="sc-channel @(Model.Channel == 0 ? "active" : "")" aria-current="@(Model.Channel == 0 ? "true" : null)"><span class="sc-channel-dot all"></span><span>All announcements</span>@if (Model.AllAnnouncementUnread > 0) { <small>@Model.AllAnnouncementUnread</small> }</a>
       @{ var ch_index = -1; }
 @foreach (dynamic ch in Model.ChannelList)
 {
@@ -137,7 +137,7 @@ l_index++;
       </div>
     </header>
     <div class="sc-messages bubbles" id="conversation-messages" role="log" aria-label="Messages with @(Model.Selected.Name)" aria-live="polite" tabindex="0">
-      <div class="sc-thread">@(Model.Thread)</div>
+      <div class="sc-thread">@Html.Raw(Model.Thread)</div>
     </div>
     <form class="sc-composer" method="post" asp-antiforgery="true" action="/Messages/Send"><input type="hidden" name="to" value="@Model.SelectedId">
       <div class="sc-composer-box">

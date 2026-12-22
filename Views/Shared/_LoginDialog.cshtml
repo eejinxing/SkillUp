@@ -14,30 +14,32 @@
 <div class="auth-popup@(Model ? " is-open" : "")" id="login">
 <div class="auth-screen">
   <a class="auth-backdrop" href="@closeUrl" tabindex="-1" aria-hidden="true"></a>
-<div id="login-dialog" class="auth-dialog" data-auth="login" role="dialog" aria-modal="true" aria-labelledby="login-title">
+<div id="login-dialog" class="auth-dialog auth-portal" data-auth="login" role="dialog" aria-modal="true" aria-labelledby="login-title">
   <a class="dialog-close" href="@closeUrl" aria-label="Close">&times;</a>
   <div class="auth-v2 auth-modal auth-login">
-    <partial name="_AuthArt" model="@("login")" />
     <section class="auth-form">
+      <partial name="_AuthPortalHeader" />
+      <div class="portal-form-scroll">
       <div class="auth-card">
-        <h2 id="login-title">Log in</h2>
-        <p class="auth-modal-sub">Use your email or username to open your workspace.</p>
+        <h2 id="login-title">Sign in</h2>
         <form class="auth-fields" method="post" asp-antiforgery="true" action="/Login">
           <input type="hidden" name="returnUrl" value="@returnUrl">
           <div class="auth-control">
             <div class="auth-label-row"><label for="LoginUser">Email or username <b class="req" title="Required" aria-hidden="true">*</b></label></div>
-            <span class="auth-field"><input id="LoginUser" name="user" value="@Ctx.Typed("user")" required placeholder="you@example.com" autocomplete="username" /></span>
+            <span class="auth-field"><svg class="portal-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20v-2a7 7 0 0 1 14 0v2"></path></svg><input id="LoginUser" name="user" value="@Ctx.Typed("user")" required placeholder="you@example.com" autocomplete="username" /></span>
           </div>
           <div class="auth-control">
             <div class="auth-label-row"><label for="LoginPassword">Password <b class="req" title="Required" aria-hidden="true">*</b></label><a class="auth-inline-link" href="/ForgotPassword">Forgot password?</a></div>
-            <span class="auth-field"><input id="LoginPassword" name="password" type="password" required placeholder="Your password" autocomplete="current-password" /><button type="button" class="auth-eye" data-auth-eye="" aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></span>
+            <span class="auth-field"><svg class="portal-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path><path d="M12 15v2"></path></svg><input id="LoginPassword" name="password" type="password" required placeholder="Your password" autocomplete="current-password" /><button type="button" class="auth-eye" data-auth-eye="" aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></span>
           </div>
           <p class="form-error" role="alert">@(Model ? Ctx.Notice : null)</p>
-          <div class="actions"><button class="primary" type="submit">Log in</button></div>
+          <div class="actions"><button class="primary" type="submit">Sign in</button></div>
         </form>
-        <p class="auth-switch">New to Skill UP? <a class="link" href="@registerUrl">Create an account</a></p>
+        <p class="auth-switch">New to SkillUp? <a class="link" href="@registerUrl">Create an account</a></p>
+      </div>
       </div>
     </section>
+    <partial name="_AuthPortalVisual" model="@("login")" />
   </div>
 </div>
 </div>

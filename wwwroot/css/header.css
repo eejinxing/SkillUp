@@ -3292,3 +3292,7 @@ body:has(#skill-call-dock.is-room) #app .skill-global-header .cs-head time {
     font-size: 18px;
     box-shadow: 0 0 0 2px #c8ff2e;
 }
+
+/* The account avatar is part of the neutral navigation system. */
+#app .skill-global-header .gn-actions a .avatar { background: #292929; color: #f1f1f1; border: 1px solid #545454; box-shadow: none; filter: grayscale(1); }
+#app .skill-global-header .gn-actions a:hover .avatar { border-color: #a4a4a4; background: #393939; }

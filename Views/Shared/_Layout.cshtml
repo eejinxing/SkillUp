@@ -19,7 +19,7 @@
     {
         "base", "secondary-pages", "my-courses", "admin-dashboard", "course", "course-requests", "learners", "users", "leader-dashboard", "profile", "header",
         "catalog", "activity", "quiz-editor", "home", "auth", "leaderboard", "course-editor", "instructor-dashboard", "programs", "assignments", "approvals",
-        "user-editor", "messages", "analytics", "learner-dashboard", "webforms", "responsive"
+        "user-editor", "messages", "analytics", "learner-dashboard", "webforms", "responsive", "auth-portal"
     };
 }
 <!doctype html>
@@ -27,7 +27,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0c0e12"><title>@fullTitle</title>
 @* Named explicitly, with a version in the address, so browsers fetch the current icon instead of a cached one. Bump v when favicon.ico changes. *@
-<link rel="icon" href="/favicon.ico?v=2" type="image/x-icon">
+<link rel="icon" href="/assets/skillup-brand.png" type="image/png" asp-append-version="true">
 @* Fonts first, so the main font (DM Sans) is fetched at once, in parallel with the stylesheets. *@
 <link rel="preload" href="/assets/visitor/font-0.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="/assets/visitor/font-1.ttf" as="font" type="font/ttf" crossorigin>
@@ -37,7 +37,7 @@
 @* The order matters: later stylesheets override earlier ones (base first, responsive last). *@
 @foreach (var sheet in stylesheets)
 {
-    <link rel="stylesheet" href="/css/@(sheet).css">
+    <link rel="stylesheet" href="/css/@(sheet).css" asp-append-version="true">
 }
 @await RenderSectionAsync("Head", required: false)
 </head>
@@ -46,7 +46,7 @@
 @if (workspace) { @Html.Raw("<div class=\"shell learner-home-shell figma-shell\"><div>") }
 else if (home) { @Html.Raw("<div class=\"site-home home-refined\">") }
 <header class="skill-global-header">
-  <a class="gn-brand" href="@(Me == null ? "/Home" : "/Dashboard")" aria-label="Skill UP home"><img class="skill-logo" src="/assets/skill-up-logo.png" alt="Skill UP" width="930" height="420"></a>
+  <a class="gn-brand" href="@(Me == null ? "/Home" : "/Dashboard")" aria-label="Skill UP home"><img class="skill-logo" src="/assets/skillup-brand.png" alt="Skill UP" width="2172" height="724"></a>
   <div class="gn-capsule">
     <span class="gn-workspace-label">@(Me == null ? "Explore Skill UP" : "Your workspace")</span>
     <span class="gn-date">@DateTime.Now.ToString("d MMM", System.Globalization.CultureInfo.GetCultureInfo("en-GB"))</span>
@@ -88,7 +88,7 @@ else if (home) { @Html.Raw("</div>") }
 <div id="toast" role="status" aria-live="polite"@(Ctx.Notice == null ? "" : " class=visible")>@Ctx.Notice</div>
 @* Back to top: js/site.js shows it once the page is scrolled. *@
 <button type="button" class="scroll-top" data-scroll-top="" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
-<script src="/js/site.js" defer></script>
+<script src="/js/site.js" asp-append-version="true" defer></script>
 @if (Me != null)
 {
   <script type="application/json" id="call-context">@Html.Raw(Nav.CallContext(Ctx))</script>

@@ -2641,3 +2641,34 @@ body.sc-resizing * {
         transition: none;
     }
 }
+
+/* Quiet, monochrome messaging. Selection is indicated by surface contrast, not light effects. */
+#app .skill-chat.sc-workspace :is(.sc-channel,.sc-contact) {
+  transition: background-color .18s ease, color .18s ease;
+  transform: none;
+}
+#app .skill-chat.sc-workspace :is(.sc-channel,.sc-contact):hover { background: #242424; color: #f4f4f4; transform: none; }
+#app .skill-chat.sc-workspace :is(.sc-channel,.sc-contact).active { background: #303030; color: #fff; box-shadow: none; }
+#app .skill-chat.sc-workspace :is(.sc-channel,.sc-contact)::before { display: none; }
+#app .skill-chat.sc-workspace .sc-channel-dot,
+#app .skill-chat.sc-workspace .sc-channel-dot.all { background: #929292; box-shadow: none; transform: none; }
+#app .skill-chat.sc-workspace .sc-channel.active .sc-channel-dot { background: #e0e0e0; box-shadow: none; }
+#app .skill-chat.sc-workspace :is(.sc-total,.sc-unread,.sc-unread b,.sc-channel.active>small) { background: #dedede; color: #171717; animation: none; box-shadow: none; }
+#app .skill-chat.sc-workspace .sc-workspace-mark { background: #303030; box-shadow: none; color: #eee; }
+#app .skill-chat.sc-workspace .sc-workspace-mark::after { display: none; animation: none; }
+#app .skill-chat .sc-face { background: #303030; color: #eee; border-color: #505050; box-shadow: none; filter: grayscale(1); }
+#app .skill-chat .sc-face img { filter: grayscale(1); }
+#app .skill-chat.sc-workspace .sc-contact:is(:hover,.active) .sc-face { box-shadow: none; transform: none; }
+#app .skill-chat.sc-workspace .sc-search:focus-within { border-color: #777; background: #202020; box-shadow: none; }
+#app .skill-chat .sc-discussion .sc-comment-box { background: #262626; border-color: #414141; box-shadow: none; }
+#app .skill-chat .sc-discussion .sc-comment-box:hover { border-color: #555; }
+#app .skill-chat .sc-discussion .sc-comment-box:focus-within { background: #292929; border-color: #777; box-shadow: none; }
+#app .skill-chat .sc-discussion .sc-comment-input .sc-face,
+#app .skill-chat .sc-discussion .sc-comment-box:focus-within .sc-comment-input .sc-face { background: #383838; color: #eee; box-shadow: none; }
+#app .skill-chat .sc-discussion .sc-comment-post { background: #e5e5e5; border-color: #e5e5e5; color: #171717; box-shadow: none; border-radius: 8px; transition: background-color .18s ease; }
+#app .skill-chat .sc-discussion .sc-comment-post:hover:not(:disabled) { background: #fff; border-color: #fff; box-shadow: none; transform: none; }
+#app .skill-chat .sc-discussion .sc-comment-post:hover:not(:disabled) svg,
+#app .skill-chat .sc-discussion .sc-comment-post:active:not(:disabled) { transform: none; }
+#app .skill-chat .sc-discussion .sc-comment-post:disabled { background: #494949; border-color: #494949; color: #aaa; box-shadow: none; }
+#app .skill-chat .sc-discussion .sc-announcement-list a.active { background: #323232; color: #fff; box-shadow: none; }
+#app .skill-chat :is(.sc-messages,.sc-contacts,.sc-announcement-list,.sc-thread) { scrollbar-width: thin; scrollbar-color: #555 transparent; }

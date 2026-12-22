@@ -1,7 +1,7 @@
 @model SkillUp.Models.LearnerDashboardModel
 <div class="registered-home">
 <div class="learning-console lc-x lc-velo">
-  <header class="lx-top"><a class="lx-logo" href="/Dashboard" aria-label="Skill UP overview"><img class="skill-logo" src="/assets/skill-up-logo.png" alt="Skill UP" width="930" height="420"></a></header>
+  <header class="lx-top"><a class="lx-logo" href="/Dashboard" aria-label="Skill UP overview"><img class="skill-logo" src="/assets/skillup-brand.png" alt="Skill UP" width="2172" height="724"></a></header>
   <section class="vd-hero" aria-labelledby="vd-title">
     <div class="vd-hero-top">
       <div>
@@ -25,7 +25,7 @@
       <article class="vd-card vd-level vd-rank" aria-label="@(Model.MyRank == null ? "Not ranked yet" : "Ranking " + Model.MyRank + " of " + Model.Field)">
         <header><span>Ranking</span><small class="vd-metric-chip">@(Model.RankChip)</small></header>
         <div class="vd-level-track" role="img" aria-label="@(Model.MyRank == null ? "No ranking yet" : "Rank " + Model.MyRank + " of " + Model.Field + " learners")"><i style="width:@(Model.RankFill)%"></i></div>
-        @(Model.RankVisual)
+        @Html.Raw(Model.RankVisual)
         <p>@(Model.RankNote)</p>
         <a class="vd-level-badge" href="/Leaderboard">View leaderboard <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a>
         <dl class="vd-card-summary">
@@ -42,14 +42,14 @@
         <div class="vd-toggle" role="group" aria-label="Chart range">
           <form method="get" action="/Dashboard" style="display:contents"><button type="submit" name="range" value="month" aria-pressed="@(Model.Range == "month" ? "true" : "false")">Monthly</button><button type="submit" name="range" value="year" aria-pressed="@(Model.Range == "year" ? "true" : "false")">Yearly</button></form>
         </div>
-        @(Model.RateChart)
+        @Html.Raw(Model.RateChart)
       </article>
       <article class="vd-card vd-progress" aria-label="Activity progress">
         <header><span>Progress</span><small class="vd-metric-chip">@(Model.Percent)%</small></header>
         <div class="vd-metric-rule" aria-hidden="true"><i style="width:@(Model.Percent)%"></i></div>
         <div class="vd-progress-visual">
           <div class="vd-main-value">@(Model.Done)<small>/ @(Model.Total)</small></div>
-          <div class="vd-mini-bars" role="img" aria-label="XP activity over the last 30 days">@(Model.MiniBars)</div>
+          <div class="vd-mini-bars" role="img" aria-label="XP activity over the last 30 days">@Html.Raw(Model.MiniBars)</div>
         </div>
         <p>@(Model.Percent)% of your activities completed</p>
         <dl class="vd-progress-details">

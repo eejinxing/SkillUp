@@ -1,0 +1,8 @@
+@model string
+<aside class="portal-visual" aria-label="Account access" data-portal-visual="@Model">
+  <img class="portal-visual-image" src="/assets/login-architecture.png" asp-append-version="true" alt="" />
+  <div class="portal-pagination" role="navigation" aria-label="Authentication pages">
+    <a href="#login" data-portal-step="login" aria-label="01 – Sign in" title="Sign in" aria-current="@(Model == "login" ? "page" : null)">01</a>
+    <a href="#register" data-portal-step="register" aria-label="02 – Sign up" title="Sign up" aria-current="@(Model == "register" ? "page" : null)">02</a>
+  </div>
+</aside>
